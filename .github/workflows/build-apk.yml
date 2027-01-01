@@ -1,4 +1,3 @@
-
 name: Build Moj Kofer APK
 
 on:
@@ -27,7 +26,15 @@ jobs:
         run: |
           unzip -o moj_kofer_android_telefon.zip
           cd moj_kofer_android
-          gradle :app:assembleDebug
+          cat > fix.gradle <<'EOF'
+          allprojects {
+              tasks.withType(JavaCompile).configureEach {
+                  sourceCompatibility = '17'
+                  targetCompatibility = '17'
+              }
+          }
+          EOF
+          gradle -I fix.gradle :app:assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
