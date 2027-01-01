@@ -26,15 +26,16 @@ jobs:
         run: |
           unzip -o moj_kofer_android_telefon.zip
           cd moj_kofer_android
-          cat > fix.gradle <<'EOF'
-          allprojects {
-              tasks.withType(JavaCompile).configureEach {
-                  sourceCompatibility = '17'
-                  targetCompatibility = '17'
+          cat >> app/build.gradle.kts <<'EOF'
+
+          android {
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
               }
           }
           EOF
-          gradle -I fix.gradle :app:assembleDebug
+          gradle :app:assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
